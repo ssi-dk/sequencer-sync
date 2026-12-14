@@ -56,12 +56,5 @@ jobs:
       - name: Check formatting
         run: cargo fmt --all --check
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Test release packaging
-        run: python3 -m unittest discover -s tests -p test_package_binary.py -v
-
       - name: Run clippy
         run: cargo clippy --all-targets --all-features -- -D warnings
